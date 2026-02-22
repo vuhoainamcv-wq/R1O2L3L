@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPS Dice Grid</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="topbar">
+        <div class="stat">Score: <span id="score">0</span></div>
+        <div class="stat">Roll: <span id="roll">-</span></div>
+        <div class="stat">Timer: <span id="timer">-</span></div>
+
+        <label class="mode">
+          Mode:
+          <select id="mode">
+            <option value="practice" selected>Practice</option>
+            <option value="versus">Versus</option>
+          </select>
+        </label>
+
+        <button id="startTurnBtn">Start Turn</button>
+
+        <div class="moves">Moves: <span id="moves">""</span></div>
+      </div>
+
+      <div class="dicebar">
+        <div class="dicebox">
+          <div class="label">TOP</div>
+          <div id="diceTop" class="diceface"></div>
+        </div>
+
+        <div class="dicebox">
+          <div class="label">REVEAL</div>
+          <div id="diceReveal" class="diceface muted">?</div>
+        </div>
+
+        <div id="diceNetWrap" class="diceNetWrap">
+          <div class="diceNetTitle">DICE NET (Practice)</div>
+          <div id="diceNet" class="diceNet"></div>
+        </div>
+
+        <div class="hint" id="msg"></div>
+      </div>
+
+      <div id="board" class="board"></div>
+
+      <!-- Mobile D-Pad (ẩn trên desktop, chỉ hiện trên mobile qua CSS) -->
+      <div id="dpad" class="dpad" aria-label="Mobile controls">
+        <button class="dpad-btn up" data-key="w" aria-label="Up">↑</button>
+        <button class="dpad-btn left" data-key="a" aria-label="Left">←</button>
+        <button class="dpad-btn right" data-key="d" aria-label="Right">→</button>
+        <button class="dpad-btn down" data-key="s" aria-label="Down">↓</button>
+        <button class="dpad-btn undo" data-key="Backspace" aria-label="Undo">Undo</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

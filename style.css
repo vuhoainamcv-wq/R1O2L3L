@@ -1,0 +1,304 @@
+:root {
+  /* desktop default */
+  --cell-size: 46px;
+  --gap: 8px;
+  --border: rgba(0, 0, 0, 0.12);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: #ffffff;
+}
+
+#app {
+  padding: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.stat {
+  min-width: 90px;
+}
+
+.mode {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #fff;
+  font-weight: 700;
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.moves span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  gap: var(--gap);
+  align-items: center;
+  justify-content: start;
+}
+
+/* center board if there is extra space */
+.board {
+  width: max-content;
+  max-width: 100%;
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  border: 1px solid var(--border);
+  background: #f6f7fb;
+}
+
+/* nhẹ nhàng phân biệt loại */
+.cell.R { background: #ffe7e7; }
+.cell.P { background: #e7ffe7; }
+.cell.S { background: #fff4d6; }
+
+.cell.pawn {
+  outline: 3px solid #4a7dff;
+  outline-offset: 2px;
+}
+
+/* SVG icon đen + cách điệu */
+.ico {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dicebar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 10px 0 14px;
+  flex-wrap: wrap;
+}
+
+.dicebox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  min-width: 120px;
+}
+
+.label {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: 800;
+}
+
+.diceface {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f6f7fb;
+}
+
+.diceface.muted {
+  font-weight: 900;
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.hint {
+  font-weight: 800;
+  min-width: 220px;
+}
+
+.hint.ok { color: #0a7a3a; }
+.hint.bad { color: #b40000; }
+.hint.neutral { color: #333; }
+
+.diceNetWrap {
+  margin: 6px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  display: inline-block;
+}
+
+.diceNetTitle {
+  font-size: 12px;
+  font-weight: 900;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.diceNet {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 8px;
+}
+
+.netCell {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f6f7fb;
+  display: grid;
+  place-items: center;
+}
+
+.netCell.tag {
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: 900;
+  opacity: 0.55;
+}
+
+.netCell.isTop {
+  outline: 3px solid #4a7dff;
+  outline-offset: 2px;
+}
+
+.netCell.isBottom {
+  outline: 3px solid #ff6a6a;
+  outline-offset: 2px;
+}
+
+/* dice face colors */
+.cG { background: #dff7df !important; }   /* green */
+.cY { background: #fff3c4 !important; }   /* yellow */
+.cD { background: #ffd6d6 !important; }   /* red (D) */
+
+/* ------------------ D-PAD (mobile only) ------------------ */
+.dpad { display: none; }
+
+/* ------------------ Responsive mobile ------------------ */
+@media (max-width: 520px) {
+  :root {
+    --gap: 6px;
+    /* cell auto fit màn: min 28px, scale theo vw, max 46px */
+    --cell-size: clamp(28px, 9.5vw, 46px);
+  }
+
+  #app { padding: 12px; }
+
+  .topbar { gap: 10px; }
+  .stat { min-width: auto; }
+
+  .dicebar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .dicebox {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .hint { min-width: 0; width: 100%; }
+
+  .board {
+    justify-content: center;
+  }
+
+  /* D-pad overlay sticky ở đáy */
+  .dpad {
+    position: sticky;
+    bottom: 10px;
+    display: grid;
+    grid-template-columns: 64px 64px 64px;
+    grid-template-rows: 64px 64px 52px;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 12px 0 6px;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+    touch-action: manipulation;
+  }
+
+  .dpad-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    background: #fff;
+    font-weight: 900;
+    font-size: 20px;
+    padding: 0;
+  }
+
+  .dpad-btn.up    { grid-column: 2; grid-row: 1; }
+  .dpad-btn.left  { grid-column: 1; grid-row: 2; }
+  .dpad-btn.down  { grid-column: 2; grid-row: 2; }
+  .dpad-btn.right { grid-column: 3; grid-row: 2; }
+
+  .dpad-btn.undo {
+    grid-column: 1 / span 3;
+    grid-row: 3;
+    height: 52px;
+    font-size: 16px;
+  }
+
+  /* DiceNet nhỏ lại chút cho vừa */
+  .diceNet {
+    grid-template-columns: repeat(4, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 6px;
+    justify-content: start;
+  }
+  .netCell { width: 52px; height: 52px; }
+}
